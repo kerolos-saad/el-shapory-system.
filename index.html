@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EL Shapory system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #0b132b;
+        --bg-card: #131f3d;
+        --bg-item: #1a294d;
+        --gold: #d4af37;
+        --gold-soft: rgba(212, 175, 55, 0.15);
+        --gold-border: rgba(212, 175, 55, 0.35);
+        --text-main: #f4f6fb;
+        --text-muted: #9aa7c2;
+        --success: #2ecc71;
+        --danger: #e74c3c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background: radial-gradient(
+          circle at top right,
+          #162447 0%,
+          var(--bg-dark) 55%
+        );
+        color: var(--text-main);
+        min-height: 100vh;
+        padding: 20px 16px 40px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--gold-border);
+        border-radius: 16px;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .brand h1 {
+        color: var(--gold);
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .brand p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 2px;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .last-update {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        background: var(--bg-item);
+        padding: 8px 14px;
+        border-radius: 10px;
+      }
+
+      .btn-refresh {
+        background: var(--gold);
+        color: #0b132b;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          opacity 0.2s ease;
+      }
+
+      .btn-refresh:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+
+      .btn-refresh:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      /* Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      /* Barber Card */
+      .card {
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-top: 3px solid var(--gold);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 12px;
+      }
+
+      .barber-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .status-badge {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .status-open {
+        background: rgba(46, 204, 113, 0.15);
+        color: var(--success);
+        border: 1px solid rgba(46, 204, 113, 0.35);
+      }
+
+      .status-closed {
+        background: rgba(231, 76, 60, 0.15);
+        color: var(--danger);
+        border: 1px solid rgba(231, 76, 60, 0.35);
+      }
+
+      .queue-count {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      /* Queue List */
+      .queue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .client-item {
+        background: var(--bg-item);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .client-item.in-progress {
+        border: 1px solid var(--gold-border);
+        background: var(--gold-soft);
+      }
+
+      .client-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .client-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .client-phone {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        direction: ltr;
+        text-align: right;
+        user-select: text;
+      }
+
+      .order-tag {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+
+      .tag-active {
+        background: var(--gold);
+        color: #0b132b;
+      }
+
+      .tag-wait {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--gold);
+      }
+
+      .empty-state {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 28px 10px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        font-size: 0.95rem;
+      }
+
+      .error-banner {
+        background: rgba(231, 76, 60, 0.15);
+        border: 1px solid rgba(231, 76, 60, 0.4);
+        color: #ffb3ab;
+        padding: 14px 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        text-align: center;
+        display: none;
+      }
+
+      .loading {
+        text-align: center;
+        color: var(--gold);
+        padding: 40px;
+        font-size: 1.1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <h1>EL Shapory system</h1>
+          <p>لوحة متابعة طوابير الحلاقين المباشرة</p>
+        </div>
+        <div class="controls">
+          <div class="last-update" id="lastUpdate">آخر تحديث: --:--:--</div>
+          <button class="btn-refresh" id="refreshBtn" onclick="loadData()">
+            تحديث الآن
+          </button>
+        </div>
+      </header>
+
+      <div class="error-banner" id="errorBanner"></div>
+      <main class="grid" id="dashboardGrid">
+        <div class="loading">جاري تحميل الطوابير...</div>
+      </main>
+    </div>
+
+    <script>
+      // ضع رابط الـ Web App الخاص بـ Google Apps Script هنا
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbyhRxBEOPX2silYJK7MoFT00uSFmR64WWXB8LVHFIPxlbr0pbVnAC0jplFW5QV9bEHo/exec";
+      const REFRESH_INTERVAL_MS = 30000; // تحديث تلقائي كل 30 ثانية
+
+      async function loadData() {
+        const btn = document.getElementById("refreshBtn");
+        const errorBanner = document.getElementById("errorBanner");
+        const grid = document.getElementById("dashboardGrid");
+
+        btn.disabled = true;
+        btn.textContent = "جاري التحديث...";
+        errorBanner.style.display = "none";
+
+        try {
+          const res = await fetch(API_URL, { cache: "no-store" });
+          if (!res.ok) throw new Error("فشل الاتصال بالخادم");
+          const data = await res.json();
+
+          document.getElementById("lastUpdate").textContent =
+            `آخر تحديث: ${data.updated_at || "--:--:--"}`;
+          renderBarbers(data.barbers || []);
+        } catch (err) {
+          errorBanner.textContent =
+            "تعذر جلب البيانات. تأكد من صحة رابط API_URL وإعدادات النشر (Anyone).";
+          errorBanner.style.display = "block";
+          if (grid.querySelector(".loading")) {
+            grid.innerHTML = "";
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "تحديث الآن";
+        }
+      }
+
+      function renderBarbers(barbers) {
+        const grid = document.getElementById("dashboardGrid");
+        if (!barbers.length) {
+          grid.innerHTML =
+            '<div class="empty-state">لا توجد بيانات حلاقين حالياً.</div>';
+          return;
+        }
+
+        grid.innerHTML = barbers
+          .map((barber) => {
+            const isOpen =
+              barber.booking_status === "open" && barber.is_active === "yes";
+            const statusClass = isOpen ? "status-open" : "status-closed";
+            const statusText = isOpen ? "متاح للحجز" : "مغلق";
+            const count = barber.queue ? barber.queue.length : 0;
+
+            let queueHtml = "";
+            if (count === 0) {
+              queueHtml =
+                '<div class="empty-state">لا يوجد عملاء في الطابور حالياً</div>';
+            } else {
+              let waitIndex = 0;
+              queueHtml = barber.queue
+                .map((client) => {
+                  const isActive = client.status === "in_progress";
+                  if (!isActive) waitIndex++;
+                  return `
+              <div class="client-item ${isActive ? "in-progress" : ""}">
+                <div class="client-info">
+                  <span class="client-name">${escapeHtml(client.customer_name)}</span>
+                  <span class="client-phone">${escapeHtml(client.phone)}</span>
+                </div>
+                <span class="order-tag ${isActive ? "tag-active" : "tag-wait"}">
+                  ${isActive ? "جاري الحلاقة" : `رقم ${waitIndex}`}
+                </span>
+              </div>
+            `;
+                })
+                .join("");
+            }
+
+            return `
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="barber-name">${escapeHtml(barber.name)}</div>
+                <div class="queue-count">عدد العملاء في الطابور: ${count}</div>
+              </div>
+              <span class="status-badge ${statusClass}">${statusText}</span>
+            </div>
+            <div class="queue-list">${queueHtml}</div>
+          </section>
+        `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      // التشغيل الأولي + التحديث التلقائي
+      loadData();
+      setInterval(loadData, REFRESH_INTERVAL_MS);
+    </script>
+  </body>
+</html>
